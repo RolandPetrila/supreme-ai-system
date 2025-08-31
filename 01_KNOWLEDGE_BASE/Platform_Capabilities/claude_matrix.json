@@ -1,0 +1,14 @@
+{
+  "platform": "Anthropic Claude",
+  "model": "Claude 3 Opus",
+  "capabilities": {
+    "coding": 98,
+    "analysis": 95,
+    "ethics": 99,
+    "debugging": 96
+  },
+  "token_limit": 200000,
+  "best_for": ["complex analysis", "debugging", "ethical review"],
+  "pricing": "Free with limits",
+  "api_available": true
+}

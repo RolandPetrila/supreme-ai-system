@@ -1,0 +1,7 @@
+# API Keys generate automat pentru sistemul AI
+APIKeys = {
+    "OPENAI_API_KEY": "sk-proj-6RehdkNH3cpob3PJuDJWBj9j3sNz6KqqmhPCxraxWryAcVhw4-RWRm67AKojSiDQKi9ZTx91JT3BlbkFJC0HX6p4gg0Ttk_SpBTleLfCEl5IiLxPydn7bKsjhaIZXKLDG5q8OsfHAilFd9A6zS1Ud9OvPMA",
+    "GOOGLE_API_KEY": "AIzaSyCovwLRs6fd4pQA5XTrFb6c4dwtn9qkfOY",
+    "PERPLEXITY_API_KEY": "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",
+    "CURSOR_API_KEY": "key_daee4f48727022f64295aad7526f06482a30309294d28f361af20a9613f1a23c"
+}

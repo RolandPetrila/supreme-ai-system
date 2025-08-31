@@ -1,0 +1,14 @@
+{
+  "platform": "OpenAI ChatGPT",
+  "model": "GPT-4 Turbo",
+  "capabilities": {
+    "coding": 95,
+    "creativity": 90,
+    "analysis": 85,
+    "conversation": 95
+  },
+  "token_limit": 128000,
+  "best_for": ["coding", "content generation", "conversation"],
+  "pricing": "20 EUR/month",
+  "api_available": true
+}

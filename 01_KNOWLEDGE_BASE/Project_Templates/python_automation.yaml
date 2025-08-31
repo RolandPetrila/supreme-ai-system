@@ -1,0 +1,41 @@
+# Template pentru automatizări Python
+project_type: python_automation
+description: "Template pentru scripturi de automatizare Python"
+
+requirements:
+  python_version: "3.11+"
+  libraries:
+    - os
+    - shutil
+    - pathlib
+    - datetime
+    - json
+
+structure:
+  - main_script.py
+  - config.py
+  - utils/
+  - tests/
+
+best_practices:
+  - "Folosește pathlib pentru căi de fișiere"
+  - "Implementează logging pentru debugging"  
+  - "Adaugă error handling pentru cazurile excepționale"
+  - "Testează pe date mici înainte de rularea completă"
+
+example_prompt: |
+  Creează un script Python care să automatizeze [TASK_DESCRIPTION].
+  
+  Cerințe:
+  - Python 3.11+
+  - Biblioteci standard
+  - Error handling complet
+  - Logging detaliat
+  - Testare inclusă
+  
+  Context sistem:
+  - Windows 10 Pro
+  - Utilizator tehnic cu experiență medie
+  
+  Rezultat așteptat:
+  Script funcțional, documentat și gata de utilizare.

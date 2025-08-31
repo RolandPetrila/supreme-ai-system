@@ -1,0 +1,716 @@
+# Template pentru Proiecte Python Automation
+# Autor: AI System Generator
+# Data: 2025
+# Locație: 01_KNOWLEDGE_BASE/Project_Templates/
+
+project_template:
+  name: "Python Automation Project"
+  version: "1.0.0"
+  category: "automation"
+  difficulty_levels: ["simple", "medium", "expert"]
+  
+  # Structura de directoare recomandate
+  directory_structure:
+    root:
+      - "src/"
+      - "tests/"
+      - "docs/"
+      - "config/"
+      - "logs/"
+      - "data/"
+      - "scripts/"
+      - "requirements.txt"
+      - "README.md"
+      - ".gitignore"
+      - "setup.py"
+    
+    src:
+      - "__init__.py"
+      - "main.py"
+      - "core/"
+      - "utils/"
+      - "integrations/"
+    
+    tests:
+      - "__init__.py"
+      - "test_main.py"
+      - "conftest.py"
+      - "fixtures/"
+    
+    config:
+      - "settings.py"
+      - "config.yaml"
+      - "logging.conf"
+
+  # Dependențe comune pentru proiecte de automatizare
+  common_dependencies:
+    essential:
+      - "requests>=2.31.0"
+      - "python-dotenv>=1.0.0"
+      - "click>=8.1.0"
+      - "pydantic>=2.0.0"
+      - "loguru>=0.7.0"
+    
+    file_processing:
+      - "pandas>=2.0.0"
+      - "openpyxl>=3.1.0"
+      - "PyPDF2>=3.0.0"
+      - "python-docx>=0.8.11"
+    
+    web_automation:
+      - "selenium>=4.15.0"
+      - "beautifulsoup4>=4.12.0"
+      - "scrapy>=2.11.0"
+      - "playwright>=1.40.0"
+    
+    api_integrations:
+      - "httpx>=0.25.0"
+      - "aiohttp>=3.9.0"
+      - "fastapi>=0.104.0"
+      - "uvicorn>=0.24.0"
+    
+    databases:
+      - "sqlalchemy>=2.0.0"
+      - "psycopg2-binary>=2.9.0"
+      - "pymongo>=4.6.0"
+      - "redis>=5.0.0"
+    
+    scheduling:
+      - "schedule>=1.2.0"
+      - "celery>=5.3.0"
+      - "apscheduler>=3.10.0"
+    
+    testing:
+      - "pytest>=7.4.0"
+      - "pytest-cov>=4.1.0"
+      - "pytest-mock>=3.12.0"
+      - "factory-boy>=3.3.0"
+
+  # Template-uri de cod pentru diferite tipuri de automatizare
+  code_templates:
+    
+    basic_script_structure: |
+      #!/usr/bin/env python3
+      # -*- coding: utf-8 -*-
+      """
+      {script_name} - {description}
+      Autor: {author}
+      Data: {date}
+      """
+      
+      import logging
+      import sys
+      from pathlib import Path
+      from typing import Optional
+      import click
+      
+      # Configurare logging
+      logging.basicConfig(
+          level=logging.INFO,
+          format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+          handlers=[
+              logging.FileHandler('logs/script.log'),
+              logging.StreamHandler(sys.stdout)
+          ]
+      )
+      logger = logging.getLogger(__name__)
+      
+      class {class_name}:
+          """Clasa principală pentru automatizare"""
+          
+          def __init__(self, config_path: Optional[Path] = None):
+              self.config_path = config_path or Path("config/settings.py")
+              self.setup()
+          
+          def setup(self):
+              """Inițializare și configurare"""
+              logger.info("Inițializez sistem...")
+              # TODO: Implementează configurarea
+              pass
+          
+          def run(self):
+              """Execută task-ul principal"""
+              try:
+                  logger.info("Încep execuția...")
+                  # TODO: Implementează logica principală
+                  result = self.execute_main_logic()
+                  logger.info(f"Execuție finalizată cu succes: {result}")
+                  return result
+              except Exception as e:
+                  logger.error(f"Eroare în execuție: {e}")
+                  raise
+          
+          def execute_main_logic(self):
+              """Logica principală - să fie implementată"""
+              raise NotImplementedError("Implementează logica specifică")
+      
+      @click.command()
+      @click.option('--config', help='Path către fișierul de configurare')
+      @click.option('--verbose', is_flag=True, help='Output detaliat')
+      def main(config, verbose):
+          """Script principal de automatizare"""
+          if verbose:
+              logging.getLogger().setLevel(logging.DEBUG)
+          
+          try:
+              automation = {class_name}(config_path=Path(config) if config else None)
+              result = automation.run()
+              click.echo(f"✅ Success: {result}")
+          except Exception as e:
+              click.echo(f"❌ Error: {e}")
+              sys.exit(1)
+      
+      if __name__ == "__main__":
+          main()
+    
+    file_processor_template: |
+      import pandas as pd
+      from pathlib import Path
+      from typing import List, Dict, Any
+      import logging
+      
+      class FileProcessor:
+          """Procesor universal pentru fișiere"""
+          
+          def __init__(self, input_dir: Path, output_dir: Path):
+              self.input_dir = Path(input_dir)
+              self.output_dir = Path(output_dir)
+              self.output_dir.mkdir(parents=True, exist_ok=True)
+              
+              # Mapare extensii -> funcții de procesare
+              self.processors = {
+                  '.xlsx': self.process_excel,
+                  '.csv': self.process_csv,
+                  '.txt': self.process_text,
+                  '.json': self.process_json
+              }
+          
+          def process_directory(self) -> Dict[str, Any]:
+              """Procesează toate fișierele din director"""
+              results = {'processed': [], 'errors': [], 'skipped': []}
+              
+              for file_path in self.input_dir.rglob('*'):
+                  if file_path.is_file():
+                      try:
+                          result = self.process_file(file_path)
+                          if result:
+                              results['processed'].append(str(file_path))
+                          else:
+                              results['skipped'].append(str(file_path))
+                      except Exception as e:
+                          logging.error(f"Eroare procesare {file_path}: {e}")
+                          results['errors'].append({'file': str(file_path), 'error': str(e)})
+              
+              return results
+          
+          def process_file(self, file_path: Path) -> bool:
+              """Procesează un fișier individual"""
+              extension = file_path.suffix.lower()
+              
+              if extension in self.processors:
+                  return self.processors[extension](file_path)
+              else:
+                  logging.warning(f"Tip fișier nesuportat: {extension}")
+                  return False
+          
+          def process_excel(self, file_path: Path) -> bool:
+              """Procesează fișiere Excel"""
+              df = pd.read_excel(file_path)
+              # TODO: Implementează logica specifică
+              output_path = self.output_dir / f"processed_{file_path.stem}.csv"
+              df.to_csv(output_path, index=False)
+              return True
+          
+          def process_csv(self, file_path: Path) -> bool:
+              """Procesează fișiere CSV"""
+              df = pd.read_csv(file_path)
+              # TODO: Implementează logica specifică
+              output_path = self.output_dir / f"processed_{file_path.name}"
+              df.to_csv(output_path, index=False)
+              return True
+          
+          def process_text(self, file_path: Path) -> bool:
+              """Procesează fișiere text"""
+              content = file_path.read_text(encoding='utf-8')
+              # TODO: Implementează logica specifică
+              processed_content = content.upper()  # Exemplu
+              output_path = self.output_dir / f"processed_{file_path.name}"
+              output_path.write_text(processed_content, encoding='utf-8')
+              return True
+          
+          def process_json(self, file_path: Path) -> bool:
+              """Procesează fișiere JSON"""
+              import json
+              with open(file_path, 'r', encoding='utf-8') as f:
+                  data = json.load(f)
+              # TODO: Implementează logica specifică
+              output_path = self.output_dir / f"processed_{file_path.name}"
+              with open(output_path, 'w', encoding='utf-8') as f:
+                  json.dump(data, f, indent=2, ensure_ascii=False)
+              return True
+    
+    web_scraper_template: |
+      import requests
+      from bs4 import BeautifulSoup
+      from typing import List, Dict, Optional
+      import time
+      import random
+      from urllib.parse import urljoin, urlparse
+      
+      class WebScraper:
+          """Scraper web universal cu rate limiting"""
+          
+          def __init__(self, base_url: str, delay_range: tuple = (1, 3)):
+              self.base_url = base_url
+              self.delay_range = delay_range
+              self.session = requests.Session()
+              self.session.headers.update({
+                  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+              })
+          
+          def scrape_page(self, url: str) -> Optional[Dict]:
+              """Scrapează o pagină individuală"""
+              try:
+                  response = self.session.get(url)
+                  response.raise_for_status()
+                  
+                  soup = BeautifulSoup(response.content, 'html.parser')
+                  return self.extract_data(soup, url)
+                  
+              except requests.RequestException as e:
+                  logging.error(f"Eroare request pentru {url}: {e}")
+                  return None
+          
+          def extract_data(self, soup: BeautifulSoup, url: str) -> Dict:
+              """Extrage date din soup - să fie implementată specific"""
+              return {
+                  'url': url,
+                  'title': soup.find('title').text.strip() if soup.find('title') else '',
+                  'content': soup.get_text().strip(),
+                  'scraped_at': time.time()
+              }
+          
+          def scrape_multiple(self, urls: List[str]) -> List[Dict]:
+              """Scrapează multiple URL-uri cu rate limiting"""
+              results = []
+              
+              for i, url in enumerate(urls):
+                  logging.info(f"Scrapez {i+1}/{len(urls)}: {url}")
+                  
+                  result = self.scrape_page(url)
+                  if result:
+                      results.append(result)
+                  
+                  # Rate limiting
+                  if i < len(urls) - 1:  # Nu face delay după ultima cerere
+                      delay = random.uniform(*self.delay_range)
+                      time.sleep(delay)
+              
+              return results
+          
+          def save_results(self, results: List[Dict], output_file: Path):
+              """Salvează rezultatele"""
+              import json
+              with open(output_file, 'w', encoding='utf-8') as f:
+                  json.dump(results, f, indent=2, ensure_ascii=False)
+
+  # Patterns comune pentru automatizare
+  automation_patterns:
+    
+    task_scheduler:
+      description: "Pattern pentru programarea și execuția task-urilor"
+      use_cases: ["backup automat", "report generation", "data sync"]
+      implementation: |
+        import schedule
+        import time
+        from datetime import datetime
+        
+        class TaskScheduler:
+            def __init__(self):
+                self.jobs = []
+            
+            def add_daily_job(self, func, time_str: str, *args, **kwargs):
+                job = schedule.every().day.at(time_str).do(func, *args, **kwargs)
+                self.jobs.append(job)
+                return job
+            
+            def add_interval_job(self, func, minutes: int, *args, **kwargs):
+                job = schedule.every(minutes).minutes.do(func, *args, **kwargs)
+                self.jobs.append(job)
+                return job
+            
+            def run_pending(self):
+                schedule.run_pending()
+            
+            def run_forever(self):
+                while True:
+                    schedule.run_pending()
+                    time.sleep(1)
+    
+    data_pipeline:
+      description: "Pattern pentru pipeline-uri de procesare date"
+      use_cases: ["ETL processes", "data transformation", "batch processing"]
+      implementation: |
+        from abc import ABC, abstractmethod
+        from typing import Any, List
+        
+        class PipelineStage(ABC):
+            @abstractmethod
+            def process(self, data: Any) -> Any:
+                pass
+        
+        class DataPipeline:
+            def __init__(self):
+                self.stages: List[PipelineStage] = []
+            
+            def add_stage(self, stage: PipelineStage):
+                self.stages.append(stage)
+            
+            def process(self, initial_data: Any) -> Any:
+                data = initial_data
+                for i, stage in enumerate(self.stages):
+                    try:
+                        logging.info(f"Executez stage {i+1}/{len(self.stages)}: {stage.__class__.__name__}")
+                        data = stage.process(data)
+                    except Exception as e:
+                        logging.error(f"Eroare în stage {i+1}: {e}")
+                        raise
+                return data
+    
+    error_handler:
+      description: "Pattern pentru gestionarea erorilor și retry logic"
+      use_cases: ["API calls", "file operations", "network requests"]
+      implementation: |
+        import time
+        import functools
+        from typing import Callable, Any
+        
+        def retry(max_attempts: int = 3, delay: float = 1.0, exponential_backoff: bool = True):
+            def decorator(func: Callable) -> Callable:
+                @functools.wraps(func)
+                def wrapper(*args, **kwargs) -> Any:
+                    last_exception = None
+                    
+                    for attempt in range(max_attempts):
+                        try:
+                            return func(*args, **kwargs)
+                        except Exception as e:
+                            last_exception = e
+                            if attempt < max_attempts - 1:
+                                wait_time = delay * (2 ** attempt) if exponential_backoff else delay
+                                logging.warning(f"Attempt {attempt + 1} failed: {e}. Retrying in {wait_time}s...")
+                                time.sleep(wait_time)
+                            else:
+                                logging.error(f"All {max_attempts} attempts failed. Last error: {e}")
+                    
+                    raise last_exception
+                return wrapper
+            return decorator
+
+  # Configurații pentru diferite medii
+  environment_configs:
+    
+    development:
+      debug: true
+      log_level: "DEBUG"
+      database_url: "sqlite:///dev.db"
+      api_rate_limit: 10
+      enable_profiling: true
+    
+    testing:
+      debug: false
+      log_level: "INFO"
+      database_url: "sqlite:///:memory:"
+      api_rate_limit: 100
+      enable_profiling: false
+    
+    production:
+      debug: false
+      log_level: "WARNING"
+      database_url: "${DATABASE_URL}"
+      api_rate_limit: 1000
+      enable_profiling: false
+      monitoring_enabled: true
+
+  # Best practices pentru proiecte Python
+  best_practices:
+    
+    code_organization:
+      - "Folosește separarea responsabilităților (SRP)"
+      - "Implementează dependency injection"
+      - "Utilizează type hints pentru toate funcțiile"
+      - "Creează clase specializate pentru task-uri complexe"
+      - "Separă logica de business de I/O operations"
+    
+    error_handling:
+      - "Implementează retry logic pentru operații externe"
+      - "Loghează toate erorile cu context suficient"
+      - "Folosește custom exceptions pentru erori specifice"
+      - "Implementează graceful shutdown"
+      - "Validează toate input-urile"
+    
+    performance:
+      - "Folosește connection pooling pentru database"
+      - "Implementează caching pentru operații scumpe"
+      - "Utilizează async/await pentru I/O operations"
+      - "Profiling regular pentru identificarea bottleneck-urilor"
+      - "Lazy loading pentru resurse mari"
+    
+    security:
+      - "Nu stoca niciodată credentials în cod"
+      - "Folosește environment variables pentru configurare"
+      - "Validează și sanitizează toate input-urile"
+      - "Implementează rate limiting pentru API-uri"
+      - "Folosește HTTPS pentru toate communication-urile"
+    
+    testing:
+      - "Minimum 80% code coverage"
+      - "Unit tests pentru toate funcțiile pure"
+      - "Integration tests pentru workflow-uri complete"
+      - "Mock external dependencies în teste"
+      - "Fixture-uri pentru date de test consistente"
+
+  # Checklist pentru deployment
+  deployment_checklist:
+    
+    pre_deployment:
+      - "[ ] Toate testele trec"
+      - "[ ] Code review completat"
+      - "[ ] Documentation actualizată"
+      - "[ ] Environment variables configurate"
+      - "[ ] Database migrations pregătite"
+      - "[ ] Backup realizat"
+    
+    deployment:
+      - "[ ] Deploy în staging environment"
+      - "[ ] Smoke tests în staging"
+      - "[ ] Database migrations executate"
+      - "[ ] Deploy în production"
+      - "[ ] Health checks verificate"
+      - "[ ] Monitoring activat"
+    
+    post_deployment:
+      - "[ ] Logs monitorizate pentru erori"
+      - "[ ] Performance metrics verificate"
+      - "[ ] User acceptance testing"
+      - "[ ] Rollback plan pregătit"
+      - "[ ] Documentation deployment actualizată"
+
+  # Template-uri pentru documentație
+  documentation_templates:
+    
+    readme_template: |
+      # {project_name}
+      
+      {project_description}
+      
+      ## 📋 Caracteristici
+      
+      - Feature 1
+      - Feature 2  
+      - Feature 3
+      
+      ## 🚀 Instalare
+      
+      ```bash
+      # Clonează repository
+      git clone {repo_url}
+      cd {project_name}
+      
+      # Creează virtual environment
+      python -m venv venv
+      source venv/bin/activate  # Linux/Mac
+      # venv\Scripts\activate   # Windows
+      
+      # Instalează dependențe
+      pip install -r requirements.txt
+      ```
+      
+      ## ⚙️ Configurare
+      
+      1. Copiază `.env.example` în `.env`
+      2. Configurează variabilele de environment
+      3. Rulează migrările (dacă e cazul)
+      
+      ## 📖 Utilizare
+      
+      ```python
+      from src.main import {main_class}
+      
+      # Exemplu de utilizare
+      automation = {main_class}()
+      result = automation.run()
+      print(f"Rezultat: {result}")
+      ```
+      
+      ## 🧪 Testing
+      
+      ```bash
+      # Rulează toate testele
+      pytest
+      
+      # Cu coverage
+      pytest --cov=src tests/
+      ```
+      
+      ## 📁 Structura Proiectului
+      
+      ```
+      {project_name}/
+      ├── src/                 # Cod sursă
+      ├── tests/              # Teste
+      ├── docs/               # Documentație
+      ├── config/             # Configurări
+      ├── requirements.txt    # Dependențe
+      └── README.md          # Acest fișier
+      ```
+      
+      ## 🤝 Contribuții
+      
+      1. Fork repository-ul
+      2. Creează branch pentru feature (`git checkout -b feature/AmazingFeature`)
+      3. Commit schimbările (`git commit -m 'Add some AmazingFeature'`)
+      4. Push pe branch (`git push origin feature/AmazingFeature`)
+      5. Deschide Pull Request
+      
+      ## 📄 Licență
+      
+      Distribuit sub licența MIT. Vezi `LICENSE` pentru mai multe informații.
+    
+    api_documentation: |
+      # API Documentation - {project_name}
+      
+      ## Endpoints
+      
+      ### GET /api/v1/status
+      Returnează statusul aplicației
+      
+      **Response:**
+      ```json
+      {
+        "status": "healthy",
+        "version": "1.0.0",
+        "timestamp": "2025-01-31T10:00:00Z"
+      }
+      ```
+      
+      ### POST /api/v1/process
+      Procesează date primite
+      
+      **Request:**
+      ```json
+      {
+        "data": "input data",
+        "options": {
+          "format": "json",
+          "validate": true
+        }
+      }
+      ```
+      
+      **Response:**
+      ```json
+      {
+        "result": "processed data",
+        "processing_time": 1.23,
+        "status": "success"
+      }
+      ```
+
+# Ghiduri specifice pentru tipuri de proiecte
+project_guides:
+  
+  file_automation:
+    title: "Automatizarea Procesării Fișierelor"
+    description: "Ghid pentru automatizarea task-urilor cu fișiere"
+    common_tasks:
+      - "Batch renaming fișiere"
+      - "Conversie formate fișiere"
+      - "Organizare fișiere după criterii"
+      - "Backup automat fișiere"
+      - "Monitorizare directoare"
+    recommended_libraries:
+      - "watchdog - monitorizare fișiere"
+      - "pathlib - manipulare paths"
+      - "shutil - operații fișiere"
+      - "Pillow - procesare imagini"
+      - "PyPDF2 - manipulare PDF"
+  
+  web_automation:
+    title: "Automatizarea Web"
+    description: "Ghid pentru automatizarea task-urilor web"
+    common_tasks:
+      - "Web scraping"
+      - "Form submission automation"
+      - "Website monitoring"
+      - "API integrations"
+      - "Social media automation"
+    recommended_libraries:
+      - "selenium - browser automation"
+      - "requests - HTTP requests"
+      - "beautifulsoup4 - HTML parsing"
+      - "scrapy - web scraping framework"
+      - "playwright - modern web automation"
+  
+  data_automation:
+    title: "Automatizarea Procesării Datelor"
+    description: "Ghid pentru automatizarea task-urilor cu date"
+    common_tasks:
+      - "ETL pipelines"
+      - "Report generation"
+      - "Data validation"
+      - "Database sync"
+      - "Analytics automation"
+    recommended_libraries:
+      - "pandas - data manipulation"
+      - "sqlalchemy - database ORM"
+      - "airflow - workflow orchestration"
+      - "great_expectations - data validation"
+      - "matplotlib/seaborn - vizualizări"
+
+# Troubleshooting common
+troubleshooting:
+  
+  common_errors:
+    
+    import_errors:
+      description: "ModuleNotFoundError sau ImportError"
+      solutions:
+        - "Verifică dacă pachetul este instalat: pip list"
+        - "Verifică PYTHONPATH și virtual environment"
+        - "Reinstalează dependențele: pip install -r requirements.txt"
+        - "Verifică numele modulului și calea de import"
+    
+    permission_errors:
+      description: "PermissionError la accesarea fișierelor"
+      solutions:
+        - "Verifică permisiunile fișierului/directorului"
+        - "Rulează cu privilegii administrative (cu atenție)"
+        - "Verifică dacă fișierul este folosit de alt proces"
+        - "Folosește context managers (with statement)"
+    
+    encoding_errors:
+      description: "UnicodeDecodeError sau UnicodeEncodeError"
+      solutions:
+        - "Specifică encoding-ul explicit: encoding='utf-8'"
+        - "Folosește 'utf-8-sig' pentru fișiere cu BOM"
+        - "Detectează encoding-ul automat cu chardet"
+        - "Gestionează erorile cu errors='ignore' sau 'replace'"
+  
+  performance_issues:
+    
+    memory_usage:
+      description: "Consum mare de memorie"
+      solutions:
+        - "Procesează fișiere mari în chunks"
+        - "Folosește generatoare în loc de liste mari"
+        - "Eliberează variabilele nefolosite cu del"
+        - "Monitorizează cu memory_profiler"
+    
+    slow_execution:
+      description: "Execuție lentă"
+      solutions:
+        - "Profilează codul cu cProfile"
+        - "Folosește vectorizarea în pandas"
+        - "Implementează caching pentru operații scumpe"
+        - "Consideră paralelizarea cu multiprocessing"

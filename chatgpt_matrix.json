@@ -1,0 +1,202 @@
+{
+  "platform_info": {
+    "name": "ChatGPT",
+    "provider": "OpenAI",
+    "model_versions": ["gpt-3.5-turbo", "gpt-4", "gpt-4-turbo", "gpt-4o"],
+    "last_updated": "2025-01-31",
+    "context_limits": {
+      "gpt-3.5-turbo": 16385,
+      "gpt-4": 8192,
+      "gpt-4-turbo": 128000,
+      "gpt-4o": 128000
+    }
+  },
+  "core_strengths": {
+    "programming": {
+      "python": 0.95,
+      "javascript": 0.92,
+      "java": 0.88,
+      "cpp": 0.85,
+      "web_development": 0.90,
+      "debugging": 0.93,
+      "code_review": 0.89,
+      "algorithm_design": 0.87
+    },
+    "content_creation": {
+      "technical_writing": 0.92,
+      "documentation": 0.90,
+      "creative_writing": 0.88,
+      "marketing_copy": 0.85,
+      "educational_content": 0.93
+    },
+    "analysis": {
+      "data_analysis": 0.85,
+      "problem_solving": 0.91,
+      "logical_reasoning": 0.89,
+      "research_synthesis": 0.87
+    },
+    "automation": {
+      "script_creation": 0.94,
+      "workflow_optimization": 0.88,
+      "process_automation": 0.91
+    }
+  },
+  "optimal_use_cases": [
+    {
+      "category": "Dezvoltare Software",
+      "scenarios": [
+        "Creare scripturi Python pentru automatizare",
+        "Debugging și optimizare cod",
+        "Implementare algoritmi și structuri de date",
+        "Dezvoltare API-uri și integrări",
+        "Unit testing și test automation"
+      ],
+      "success_rate": 0.93,
+      "complexity_support": ["simple", "medium", "expert"]
+    },
+    {
+      "category": "Web Development",
+      "scenarios": [
+        "Frontend cu React, Vue, Angular",
+        "Backend cu Node.js, Express",
+        "HTML/CSS responsive design",
+        "JavaScript modern (ES6+)",
+        "Integration cu API-uri externe"
+      ],
+      "success_rate": 0.90,
+      "complexity_support": ["simple", "medium", "expert"]
+    },
+    {
+      "category": "Data Science",
+      "scenarios": [
+        "Analiză date cu Pandas/NumPy",
+        "Vizualizări cu Matplotlib/Seaborn",
+        "Machine Learning cu scikit-learn",
+        "Data cleaning și preprocessing",
+        "Statistical analysis"
+      ],
+      "success_rate": 0.85,
+      "complexity_support": ["medium", "expert"]
+    },
+    {
+      "category": "Automatizare",
+      "scenarios": [
+        "Scripturi pentru task-uri repetitive",
+        "Web scraping și data extraction",
+        "File management și batch processing",
+        "Email automation",
+        "Report generation"
+      ],
+      "success_rate": 0.94,
+      "complexity_support": ["simple", "medium", "expert"]
+    }
+  ],
+  "prompt_optimization": {
+    "preferred_structure": [
+      "Context clar și specific",
+      "Cerințe pas cu pas",
+      "Exemple concrete",
+      "Format dorit pentru output",
+      "Constrângeri și limitări"
+    ],
+    "effective_patterns": [
+      "\"Ești un expert în [domeniu]. Ajută-mă să [task specific]\"",
+      "\"Vreau să creez [obiectiv] care să [funcționalitate]\"",
+      "\"Explică pas cu pas cum să [acțiune] pentru [context]\"",
+      "\"Generează cod [limbaj] pentru [funcționalitate] cu [specificații]\"",
+      "\"Analizează [input] și recomandă [output] bazat pe [criterii]\""
+    ],
+    "best_practices": [
+      "Folosește exemple concrete și specifice",
+      "Specifică nivel de complexitate dorit",
+      "Menționează tehnologiile preferate",
+      "Cere explicații pentru înțelegere",
+      "Include criterii de succes"
+    ]
+  },
+  "limitations": {
+    "technical": [
+      "Nu poate executa cod în timp real",
+      "Nu are acces la internet pentru date actuale",
+      "Cunoștințe limitate după data de training",
+      "Nu poate accesa fișiere locale direct"
+    ],
+    "domain_specific": [
+      "Informații medicale - consultă specialist",
+      "Sfaturi financiare - consultă consilier financiar",
+      "Aspecte legale - consultă avocat",
+      "Situații de urgență - contactează serviciile de urgență"
+    ]
+  },
+  "performance_metrics": {
+    "response_time": "2-5 secunde",
+    "accuracy_by_domain": {
+      "programming": 0.93,
+      "general_knowledge": 0.89,
+      "creative_tasks": 0.87,
+      "technical_documentation": 0.91
+    },
+    "consistency": 0.88,
+    "user_satisfaction": 0.92
+  },
+  "integration_capabilities": {
+    "api_availability": true,
+    "supported_formats": ["text", "json", "markdown", "code"],
+    "rate_limits": {
+      "free_tier": "20 requests/3 hours",
+      "plus_tier": "40 requests/3 hours",
+      "api": "depends on plan"
+    },
+    "webhook_support": false,
+    "real_time_collaboration": false
+  },
+  "cost_efficiency": {
+    "free_tier": {
+      "available": true,
+      "limitations": "Rate limited, lower priority"
+    },
+    "paid_tiers": {
+      "chatgpt_plus": "$20/month",
+      "api_pricing": "Pay per token"
+    },
+    "value_proposition": "Excelent pentru dezvoltare și automatizare cu costuri predictibile"
+  },
+  "recommended_workflows": [
+    {
+      "workflow_name": "Dezvoltare Python Script",
+      "steps": [
+        "Definește cerințele și input-urile",
+        "Cere structura generală a scriptului",
+        "Implementează funcții pas cu pas",
+        "Adaugă error handling și logging",
+        "Testează și optimizează"
+      ],
+      "estimated_time": "30-60 minute",
+      "success_rate": 0.95
+    },
+    {
+      "workflow_name": "Web App Development",
+      "steps": [
+        "Definește arhitectura aplicației",
+        "Creează structura frontend",
+        "Implementează backend API",
+        "Adaugă autentificare și securitate",
+        "Testing și deployment"
+      ],
+      "estimated_time": "2-4 ore",
+      "success_rate": 0.88
+    },
+    {
+      "workflow_name": "Data Analysis Project",
+      "steps": [
+        "Exploratory Data Analysis",
+        "Data cleaning și preprocessing",
+        "Statistical analysis",
+        "Vizualizări și insights",
+        "Report generation"
+      ],
+      "estimated_time": "1-3 ore",
+      "success_rate": 0.85
+    }
+  ]
+}

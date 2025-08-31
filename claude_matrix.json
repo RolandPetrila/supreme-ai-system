@@ -1,0 +1,254 @@
+{
+  "platform_info": {
+    "name": "Claude",
+    "provider": "Anthropic",
+    "model_versions": ["claude-3-haiku", "claude-3-sonnet", "claude-3-opus", "claude-3.5-sonnet"],
+    "last_updated": "2025-01-31",
+    "context_limits": {
+      "claude-3-haiku": 200000,
+      "claude-3-sonnet": 200000,
+      "claude-3-opus": 200000,
+      "claude-3.5-sonnet": 200000
+    }
+  },
+  "core_strengths": {
+    "analysis": {
+      "complex_reasoning": 0.96,
+      "system_architecture": 0.94,
+      "problem_decomposition": 0.95,
+      "critical_thinking": 0.93,
+      "research_synthesis": 0.92,
+      "strategic_planning": 0.90
+    },
+    "programming": {
+      "code_architecture": 0.92,
+      "best_practices": 0.94,
+      "refactoring": 0.90,
+      "system_design": 0.95,
+      "debugging": 0.88,
+      "performance_optimization": 0.91
+    },
+    "documentation": {
+      "technical_writing": 0.95,
+      "api_documentation": 0.93,
+      "system_documentation": 0.94,
+      "user_guides": 0.90,
+      "code_comments": 0.92
+    },
+    "project_management": {
+      "planning": 0.93,
+      "risk_assessment": 0.91,
+      "resource_allocation": 0.88,
+      "timeline_estimation": 0.89
+    }
+  },
+  "optimal_use_cases": [
+    {
+      "category": "Arhitectură Software",
+      "scenarios": [
+        "Design pattern selection și implementare",
+        "System architecture planning",
+        "Database design și optimization",
+        "Microservices architecture",
+        "Scalability planning"
+      ],
+      "success_rate": 0.94,
+      "complexity_support": ["medium", "expert"]
+    },
+    {
+      "category": "Analiză și Planning",
+      "scenarios": [
+        "Requirements analysis",
+        "Technical feasibility studies",
+        "Risk assessment pentru proiecte",
+        "Technology stack selection",
+        "Performance bottleneck analysis"
+      ],
+      "success_rate": 0.95,
+      "complexity_support": ["medium", "expert"]
+    },
+    {
+      "category": "Code Review și Optimizare",
+      "scenarios": [
+        "Code review comprehensive",
+        "Refactoring suggestions",
+        "Security vulnerability analysis",
+        "Performance optimization",
+        "Best practices implementation"
+      ],
+      "success_rate": 0.92,
+      "complexity_support": ["simple", "medium", "expert"]
+    },
+    {
+      "category": "Documentație Tehnică",
+      "scenarios": [
+        "API documentation comprehensive",
+        "Technical specifications",
+        "System documentation",
+        "User manuals și guides",
+        "Code documentation"
+      ],
+      "success_rate": 0.94,
+      "complexity_support": ["simple", "medium", "expert"]
+    }
+  ],
+  "prompt_optimization": {
+    "preferred_structure": [
+      "Context detaliat și background",
+      "Obiective clare și măsurabile",
+      "Constrângeri și limitări",
+      "Criteriile de succes",
+      "Format structurat pentru răspuns"
+    ],
+    "effective_patterns": [
+      "\"În calitate de arhitect software, analizează [sistem] și recomandă [soluție]\"",
+      "\"Evaluează următoarea abordare [descriere] din perspectiva [criterii]\"",
+      "\"Compară alternativele [opțiuni] pentru [context] considerând [factori]\"",
+      "\"Structurează un plan pentru [obiectiv] cu [constrângeri] și [resurse]\"",
+      "\"Analizează riscurile pentru [proiect] și propune măsuri de mitigare\""
+    ],
+    "best_practices": [
+      "Furnizează context complet și detaliat",
+      "Specifică criteriile de evaluare",
+      "Cere justificări pentru recomandări",
+      "Include considerații pentru scalabilitate",
+      "Menționează constrângeri tehnice și de business"
+    ]
+  },
+  "advanced_capabilities": {
+    "reasoning": {
+      "multi_step_analysis": 0.95,
+      "causal_reasoning": 0.92,
+      "analogical_thinking": 0.90,
+      "hypothetical_scenarios": 0.93
+    },
+    "structure": {
+      "information_organization": 0.96,
+      "hierarchical_thinking": 0.94,
+      "systematic_approach": 0.95,
+      "comprehensive_coverage": 0.93
+    },
+    "communication": {
+      "clarity": 0.94,
+      "precision": 0.93,
+      "adaptability": 0.91,
+      "persuasiveness": 0.89
+    }
+  },
+  "limitations": {
+    "technical": [
+      "Nu poate executa cod în timp real",
+      "Nu are acces direct la internet",
+      "Cunoștințe limitate după data de training",
+      "Nu poate accesa sisteme externe"
+    ],
+    "performance": [
+      "Răspunsuri mai lente pentru analize complexe",
+      "Poate fi prea detaliat pentru task-uri simple",
+      "Tendința de over-analysis în unele cazuri"
+    ]
+  },
+  "performance_metrics": {
+    "response_time": "3-8 secunde",
+    "accuracy_by_domain": {
+      "system_architecture": 0.94,
+      "technical_analysis": 0.93,
+      "project_planning": 0.91,
+      "code_review": 0.92
+    },
+    "consistency": 0.94,
+    "depth_of_analysis": 0.96
+  },
+  "integration_capabilities": {
+    "api_availability": true,
+    "supported_formats": ["text", "markdown", "structured_data", "json"],
+    "context_retention": "Excellent - 200k tokens",
+    "batch_processing": true,
+    "streaming_responses": true
+  },
+  "cost_efficiency": {
+    "pricing_model": "Pay per token",
+    "cost_per_1k_tokens": {
+      "haiku": "$0.25/$1.25",
+      "sonnet": "$3/$15", 
+      "opus": "$15/$75"
+    },
+    "value_proposition": "Excelent pentru analize complexe și planning strategic"
+  },
+  "recommended_workflows": [
+    {
+      "workflow_name": "System Architecture Design",
+      "steps": [
+        "Requirement gathering și analysis",
+        "Technology stack evaluation",
+        "Architecture pattern selection",
+        "Component design și interfaces",
+        "Security și scalability considerations",
+        "Documentation și implementation plan"
+      ],
+      "estimated_time": "2-4 ore",
+      "success_rate": 0.94
+    },
+    {
+      "workflow_name": "Code Review Comprehensive",
+      "steps": [
+        "Code structure analysis",
+        "Best practices verification",
+        "Security vulnerability check",
+        "Performance optimization opportunities",
+        "Documentation adequacy review",
+        "Refactoring recommendations"
+      ],
+      "estimated_time": "1-2 ore",
+      "success_rate": 0.92
+    },
+    {
+      "workflow_name": "Technical Project Planning",
+      "steps": [
+        "Scope definition și requirements",
+        "Technical feasibility analysis",
+        "Resource estimation",
+        "Risk identification și mitigation",
+        "Timeline și milestones",
+        "Success metrics definition"
+      ],
+      "estimated_time": "1.5-3 ore",
+      "success_rate": 0.93
+    }
+  ],
+  "specialization_areas": [
+    {
+      "area": "Enterprise Software Architecture",
+      "proficiency": 0.95,
+      "key_concepts": [
+        "Microservices design patterns",
+        "Event-driven architecture",
+        "Domain-driven design",
+        "CQRS și Event Sourcing",
+        "API design și versioning"
+      ]
+    },
+    {
+      "area": "Cloud Architecture",
+      "proficiency": 0.90,
+      "key_concepts": [
+        "Multi-cloud strategies",
+        "Serverless architecture",
+        "Container orchestration",
+        "Cloud security patterns",
+        "Cost optimization strategies"
+      ]
+    },
+    {
+      "area": "Data Architecture",
+      "proficiency": 0.88,
+      "key_concepts": [
+        "Data pipeline design",
+        "Real-time processing",
+        "Data governance",
+        "Analytics architecture",
+        "Data warehouse design"
+      ]
+    }
+  ]
+}
